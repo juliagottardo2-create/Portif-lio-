@@ -1,28 +1,243 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Júlia Gottardo — Portfólio Dev</title>
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --bg-alt:#121218;
+    --fg:#e8e8ef;
+    --muted:#8b8b9a;
+    --line:#24242f;
+    --accent1:#7c5cff;
+    --accent2:#00e5c7;
+    --card:#14141c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: "Consolas", "SF Mono", Menlo, monospace;
+    background:var(--bg);
+    color:var(--fg);
+    line-height:1.6;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(124,92,255,0.12), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(0,229,199,0.10), transparent 40%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
 
-  <head>
-    <style>
-      h2 {
-        color: red;
-      }
+  nav{
+    position:sticky;top:0;
+    background:rgba(10,10,15,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    z-index:10;
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;}
+  nav .logo{color:var(--accent2);font-weight:bold;}
+  nav .logo::before{content:"> ";color:var(--accent1);}
+  nav .links{display:flex;gap:22px;font-size:0.85rem;}
+  nav a{color:var(--muted);text-decoration:none;transition:color .2s;}
+  nav a:hover{color:var(--accent2);}
 
-      .texto {
-        color: blue;
-      }
+  header{padding:110px 0 80px;text-align:left;}
+  header .tag{
+    display:inline-block;
+    color:var(--accent2);
+    font-size:0.8rem;
+    border:1px solid var(--accent2);
+    padding:4px 10px;
+    border-radius:4px;
+    margin-bottom:20px;
+  }
+  header h1{
+    font-size:3rem;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    line-height:1.15;
+    margin-bottom:16px;
+  }
+  header p.role{color:var(--fg);font-size:1.15rem;margin-bottom:14px;}
+  header p.bio{color:var(--muted);max-width:60ch;font-size:0.95rem;}
 
-      #a123 {
-        color: green;
-      }
-    </style>
-    <script></script>
-  </head>
+  section{padding:70px 0;}
+  section h2{
+    font-size:1.4rem;
+    margin-bottom:32px;
+    color:var(--fg);
+  }
+  section h2 span{color:var(--accent1);}
 
-  <body>
-    <h2>Texto um</h2>
-    <h2 class="texto">Texto dois</h2>
-    <h2 id="a123">Texto tres</h2>
+  .skills-grid{display:flex;flex-wrap:wrap;gap:10px;}
+  .skill{
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:8px 16px;
+    border-radius:6px;
+    font-size:0.85rem;
+    color:var(--fg);
+    transition:border-color .2s, transform .2s;
+  }
+  .skill:hover{border-color:var(--accent2);transform:translateY(-2px);}
 
-  </body>
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .project-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    transition:border-color .2s, transform .2s;
+  }
+  .project-card:hover{border-color:var(--accent1);transform:translateY(-4px);}
+  .project-card h3{color:var(--accent2);font-size:1.05rem;}
+  .project-card p{color:var(--muted);font-size:0.88rem;flex-grow:1;}
+  .project-card .stack{display:flex;flex-wrap:wrap;gap:6px;font-size:0.75rem;}
+  .project-card .stack span{background:rgba(124,92,255,0.15);color:var(--accent1);padding:2px 8px;border-radius:4px;}
+  .project-card a{color:var(--fg);text-decoration:none;font-size:0.85rem;margin-top:6px;}
+  .project-card a:hover{color:var(--accent2);}
 
+  .exp-item{
+    border-left:2px solid var(--line);
+    padding:0 0 32px 24px;
+    position:relative;
+  }
+  .exp-item::before{
+    content:"";
+    position:absolute;
+    left:-7px;top:2px;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:var(--accent1);
+    box-shadow:0 0 0 4px rgba(124,92,255,0.15);
+  }
+  .exp-item:last-child{padding-bottom:0;}
+  .exp-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .exp-head strong{color:var(--fg);}
+  .exp-head span{color:var(--accent2);font-size:0.85rem;}
+  .exp-item p{color:var(--muted);font-size:0.88rem;margin-top:6px;}
+
+  footer{
+    padding:60px 0 90px;
+    border-top:1px solid var(--line);
+    text-align:left;
+  }
+  footer p.email{font-size:1.2rem;color:var(--accent2);margin-bottom:20px;}
+  footer .links{display:flex;gap:24px;}
+  footer .links a{
+    color:var(--fg);
+    text-decoration:none;
+    border:1px solid var(--line);
+    padding:8px 16px;
+    border-radius:6px;
+    font-size:0.85rem;
+    transition:border-color .2s, color .2s;
+  }
+  footer .links a:hover{border-color:var(--accent1);color:var(--accent1);}
+
+  @media (max-width:600px){
+    header{padding:80px 0 50px;}
+    header h1{font-size:2.1rem;}
+    nav .links{gap:14px;font-size:0.78rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="logo">juliagottardo.dev</span>
+    <div class="links">
+      <a href="#skills">skills</a>
+      <a href="#projetos">projetos</a>
+      <a href="#experiencia">experiência</a>
+      <a href="#formacao">formação</a>
+      <a href="#contato">contato</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="tag">disponível para novos projetos</span>
+    <h1>Júlia Gottardo</h1>
+    <p class="role">Iniciante em Desenvolvimento // Focado em Python</p>
+    <p class="bio">// Iniciante em programação, estudando Engenharia de Software e explorando Python através de projetos práticos.</p>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <h2><span>01.</span> Skills</h2>
+    <div class="skills-grid">
+      <span class="skill">Python</span>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <h2><span>02.</span> Projetos</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Sangue Amigo</h3>
+        <p>App de doação de sangue com localização de hemocentros próximos, consulta de tipos sanguíneos em falta e notificações personalizadas para o usuário quando seu tipo sanguíneo é necessário.</p>
+        <div class="stack"><span>Python</span></div>
+        <a href="https://github.com/juliagottardo2-create" target="_blank" rel="noopener">→ código / demo</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <h2><span>03.</span> Experiência</h2>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <strong>Auxiliar de TI — Prefeitura Municipal de Ouro Verde do Oeste</strong>
+        <span>2026 — atual</span>
+      </div>
+      <p>Suporte técnico e manutenção de equipamentos e sistemas da prefeitura, atendendo às demandas de tecnologia da informação do município.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="formacao">
+  <div class="wrap">
+    <h2><span>04.</span> Formação</h2>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <strong>Engenharia de Software — PUC-PR, Câmpus Toledo</strong>
+        <span>previsão de conclusão: 2029</span>
+      </div>
+      <p>Formação em andamento, com foco em desenvolvimento de software, estruturas de dados e engenharia de sistemas.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <h2><span>05.</span> Contato</h2>
+    <p class="email">juliagottardo2@gmail.com</p>
+    <div class="links">
+      <a href="https://github.com/juliagottardo2-create" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/julia-gottardo-7880953a4" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+</body>
 </html>
